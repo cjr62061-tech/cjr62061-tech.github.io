@@ -1,0 +1,67 @@
+name: App Banao
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Kaun si site ka app banau?"
+        required: true
+        type: choice
+        options:
+          - CJR Hub
+          - 3D Viewing
+          - Chat
+          - System AI
+          - CJR HUB
+          - World Chat Snap
+          - Make Animation
+          - Artificial Intelligence
+          - Webrtc Project
+          - World Chat
+
+jobs:
+  banao:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Site chuno
+        shell: bash
+        run: |
+          case "${{ inputs.site }}" in
+            "CJR Hub")                 URL="https://cjr62061-tech.github.io/" ;;
+            "3D Viewing")              URL="https://cjr62061-tech.github.io/3D-Viewing-/" ;;
+            "Chat")                    URL="https://cjr62061-tech.github.io/Chat/" ;;
+            "System AI")               URL="https://cjr62061-tech.github.io/System-AI/" ;;
+            "CJR HUB")                 URL="https://cjr62061-tech.github.io/CJR-HUB/" ;;
+            "World Chat Snap")         URL="https://cjr62061-tech.github.io/world-chat-with-snap-world-/" ;;
+            "Make Animation")          URL="https://cjr62061-tech.github.io/Make-Animation-/" ;;
+            "Artificial Intelligence") URL="https://cjr62061-tech.github.io/Artificial-intelligence-/" ;;
+            "Webrtc Project")          URL="https://cjr62061-tech.github.io/Webrtc-Project/" ;;
+            "World Chat")              URL="https://cjr62061-tech.github.io/World-Chat/" ;;
+          esac
+          echo "{\"name\":\"${{ inputs.site }}\",\"url\":\"$URL\"}" > desktop/config.json
+          cat desktop/config.json
+
+      - name: Packet banao
+        working-directory: desktop
+        shell: bash
+        run: |
+          npm install
+          npx electron-builder --publish never --config.productName="${{ inputs.site }}"
+
+      - name: Download ke liye rakho
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.site }}-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
