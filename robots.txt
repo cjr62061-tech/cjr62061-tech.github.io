@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cjr62061-tech.github.io/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/Chat/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/World-Chat/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/world-chat-with-snap-world-/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/System-AI/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/Artificial-intelligence-/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/3D-Viewing-/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/Make-Animation-/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/Webrtc-Project/sitemap.xml
+Sitemap: https://cjr62061-tech.github.io/CJR-HUB/sitemap.xml
