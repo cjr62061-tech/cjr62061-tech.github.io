@@ -1,0 +1,32 @@
+name: Favicon Banao
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Logo se favicon banao
+        run: |
+          pip install Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          photo = Image.open("CJR-hub.png").convert("RGBA")
+          photo.save("favicon.ico", sizes=[(16,16),(32,32),(48,48)])
+          print("ban gaya")
+          PY
+          ls -la favicon.ico
+
+      - name: Repo me daalo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add favicon.ico
+          git commit -m "favicon.ico banaya" || echo "koi badlaav nahi"
+          git push
