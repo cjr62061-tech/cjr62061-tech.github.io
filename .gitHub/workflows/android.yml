@@ -1,0 +1,38 @@
+name: Android App Banao
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Kaun si site ka Android app banau?"
+        required: true
+        type: choice
+        options: [CJR Hub, Chat, World Chat, System AI]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Site chuno
+        shell: bash
+        run: |
+          case "${{ inputs.site }}" in
+            "CJR Hub") echo "URL=https://cjr62061-tech.github.io/" >> $GITHUB_ENV ;;
+            "Chat") echo "URL=https://cjr62061-tech.github.io/Chat/" >> $GITHUB_ENV ;;
+            "World Chat") echo "URL=https://cjr62061-tech.github.io/World-Chat/" >> $GITHUB_ENV ;;
+            "System AI") echo "URL=https://cjr62061-tech.github.io/System-AI/" >> $GITHUB_ENV ;;
+          esac
+      - name: APK banao
+        shell: bash
+        run: |
+          npm install -g @bubblewrap/cli
+          mkdir -p android && cd android
+          yes "" | bubblewrap init --manifest="$URL/manifest.json" --directory=. || true
+          bubblewrap build --skipPwaValidation || bubblewrap build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.site }}-Android
+          path: android/*.apk
