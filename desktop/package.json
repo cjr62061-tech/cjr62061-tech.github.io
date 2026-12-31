@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "description": "CJR App",
   "main": "main.js",
-  "author": "CJR",
+  "author": {
+    "name": "CJR",
+    "email": "cjr62061@gmail.com"
+  },
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.0.0"
@@ -12,7 +15,20 @@
     "appId": "io.github.cjr62061.app",
     "productName": "CJR App",
     "files": ["main.js", "config.json", "package.json"],
-    "win": { "target": "nsis" },
-    "linux": { "target": ["AppImage", "deb"], "category": "Education" }
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "icon.png"
+    },
+    "linux": {
+      "target": ["AppImage", "deb", "rpm"],
+      "category": "Network",
+      "icon": "icon.png",
+      "maintainer": "CJR <cjr62061@gmail.com>"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.social-networking",
+      "icon": "icon.png"
+    }
   }
 }
