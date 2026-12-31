@@ -5,8 +5,7 @@ const FILES = [
   "./CJR-hub.png",
   "./manifest.json",
   "./net.js",
-  "./storage.js",
-  "./icon.png"
+  "./storage.js"
 ];
 
 self.addEventListener("install", function (e) {
