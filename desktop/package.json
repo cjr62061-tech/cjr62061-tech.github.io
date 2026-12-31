@@ -14,7 +14,7 @@
   "build": {
     "appId": "io.github.cjr62061.app",
     "productName": "CJR App",
-    "files": ["main.js", "config.json", "package.json", "icon.png"],
+    "files": ["main.js", "config.json", "package.json", "icon.png", "site/**/*"],
     "win": {
       "target": ["nsis", "portable"],
       "icon": "icon.png"
