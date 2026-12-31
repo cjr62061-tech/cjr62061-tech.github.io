@@ -1,0 +1,74 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.cjrhub",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.3dviewing",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.chat",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.systemai",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.worldchatsnap",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.makeanimation",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.artificialintelligence",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.webrtcproject",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.cjr62061.worldchat",
+      "sha256_cert_fingerprints": ["65:7A:BE:FF:C4:59:81:BA:CC:D7:46:6F:98:BF:2E:F2:B2:DB:7F:D3:C8:FA:0E:FC:3C:BD:77:32:06:F2:22:DF"]
+    }
+  }
+]
