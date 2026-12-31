@@ -91,7 +91,7 @@ jobs:
           }
           EOF
           bubblewrap update --skipVersionUpgrade || true
-          bubblewrap build --skipPwaValidation --signingKeyPath=./android.keystore --signingKeyAlias=android
+          printf "%s\n%s\n" "$STORE_PASS" "$KEY_PASS" | bubblewrap build --skipPwaValidation --signingKeyPath=./android.keystore --signingKeyAlias=android
 
       - uses: actions/upload-artifact@v4
         with:
