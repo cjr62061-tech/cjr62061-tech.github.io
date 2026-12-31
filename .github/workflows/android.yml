@@ -49,6 +49,17 @@ jobs:
         run: |
           mkdir -p android
           echo "${{ secrets.ANDROID_KEYSTORE }}" | base64 -d > android/android.keystore
+      - name: Bubblewrap ko raasta batao
+        shell: bash
+        run: |
+          mkdir -p ~/.bubblewrap
+          cat > ~/.bubblewrap/config.json <<EOF
+          {
+            "jdkPath": "$JAVA_HOME",
+            "androidSdkPath": "$ANDROID_HOME"
+          }
+          EOF
+          cat ~/.bubblewrap/config.json
 
       - name: APK aur AAB banao
         shell: bash
