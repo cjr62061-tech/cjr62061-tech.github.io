@@ -1,0 +1,22 @@
+name: Chaabi Banao
+on: workflow_dispatch
+jobs:
+  chaabi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Chaabi banao
+        run: |
+          PASS=$(openssl rand -base64 24 | tr -d '/+=')
+          keytool -genkeypair -v -keystore android.keystore -alias android -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=CJR, O=CJR, C=IN"
+          base64 -w0 android.keystore > keystore.txt
+          echo "PASSWORD=$PASS" > password.txt
+          keytool -list -v -keystore android.keystore -alias android -storepass "$PASS" | grep "SHA256:" > sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MERI-CHAABI-SAMBHAL-KE
+          path: |
+            keystore.txt
+            password.txt
+            sha256.txt
